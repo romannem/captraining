@@ -1,0 +1,26 @@
+@server = http://localhost:4004
+@service = /odata/v4/employee
+
+GET  {{server}}{{service}}/Employee
+
+###
+POST {{server}}{{service}}/Employee
+Content-Type: application/json
+
+    {
+      "firstName": "SAP",
+      "lastName": "Lab",
+      "email": "user@sap.com",
+      "phone": 8984345456
+      }
+
+###
+PATCH {{server}}{{service}}/Employee/43bbd61a-2e8c-4367-b983-8ae46bf65758
+Content-Type: application/json
+
+    {
+      "firstName": "SAP2",
+      "lastName": "Lab2",
+      "email": "user@sap.com",
+      "phone": 8984345456
+      }
