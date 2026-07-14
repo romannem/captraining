@@ -8,31 +8,29 @@ entity Employee: managed, cuid {
     lastName : String(10);
     email : String;
     phone : Integer;
-    country : Country;
-    currency : Currency;
+    //country : Country;
+    //currency : Currency;
     company : Association to Company;    // one -to one assocation
-    country1 : Association to Countrys;
+    country : Association to Countrys;
 
 }
 
-entity Company1 : managed {        // managed one -to association
-key companyID : types.companyID;
+entity Company : managed {        // managed one -to association
+key ID : UUID;
     companyName: types.companyName;
     countryName : localized String;
     companies : Association to many Employee on companies.company = $self;  // many to one association
-
 }
 
-entity Company {
-    key ID : UUID;
-    companies : Association to Employee on companies.ID = company_ID;   // unmanaged assiciation
-    company_ID : type of Company : ID;
-}
+//entity Company1 {
+//    key ID : UUID;
+//    companies : Association to Employee on companies.ID = company_ID;   // unmanaged assiciation
+//    company_ID : type of Company : ID;
+//}
 
 entity Contacts : cuid, managed {       // unmanaged association with foreign key
     company : Association to many Employee on company_ID = company.ID;
     company_ID : type of Company : ID;
-
 }
 
 entity Countrys : cuid, managed {
