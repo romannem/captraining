@@ -1,17 +1,20 @@
 using { my.captraining as myCapSrv} from '../db/schema';
 
 service EmployeeService {
-    entity Employee1 as projection on myCapSrv.Employee
-
+    entity Employee as projection on myCapSrv.Employee;
     annotate Employee with  @odata.draft.enabled;
 
-    entity Employee as select from myCapSrv.Employee {*, company.companyName as company
-    } excluding { createdAt, modifiedAt  }
+    entity Address as projection on myCapSrv.Address;
+    entity CommonAdd as projection on myCapSrv.CommonAdd
+
+    //entity Employee as select from myCapSrv.Employee {*, company.companyName as company
+
+    //} excluding { createdAt, modifiedAt  }
 }
 
 service CompanyService {
-    entity Company as projection on myCapSrv.Company
-    annotate Company with  @odata.draft.enabled
+    @readonly entity Company as projection on myCapSrv.Company
+    //annotate Company with  @odata.draft.enabled
 }
 
 service SalesOrderService {

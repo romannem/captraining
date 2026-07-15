@@ -24,3 +24,27 @@ Content-Type: application/json
       "email": "user@sap.com",
       "phone": 8984345456
       }
+
+
+###
+@service2 = /odata/v4/company
+GET  {{server}}{{service2}}/Company
+
+###
+POST {{server}}{{service2}}/Company
+Content-Type: application/json
+
+{
+  "companyName": "SAP",
+  "countryName": "India"
+  }
+
+
+###
+PATCH {{server}}{{service2}}/Company/10
+Content-Type: application/json
+
+    {
+      "companyName": "SAP2",
+      "coountryName": "Lab2"
+      }

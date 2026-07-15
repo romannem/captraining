@@ -1,4 +1,5 @@
 using { managed, cuid, Country, Currency } from '@sap/cds/common';
+
 namespace my.captraining;
 using { my.captraining.types } from './types';
 
@@ -9,11 +10,33 @@ entity Employee: managed, cuid {
     email : String;
     phone : Integer;
     //country : Country;
-    //currency : Currency;
+    currency : Currency;
     company : Association to Company;    // one -to one assocation
     country : Association to Countrys;
+    address : Association to many CommonAdd on address.emp = $self; //many to many assocation
+    pin : Association to many Address on pin.pinCode = $self;        //many to many assocation
 
 }
+
+entity Address {                           //many to many assocation 
+    key pinCode : Association to Employee;
+}
+
+entity CommonAdd {                           ////many to many assocation - backlinking
+    key emp : Association to Employee;
+    key adrr : Association to Address;
+}
+
+
+aspect sap.common.CodeList {
+    name : String;
+    descr : String;
+}
+
+entity sap.common.Currency : sap.common.CodeList {
+    key code : String(5)
+}
+
 
 entity Company : managed {        // managed one -to association
 key ID : UUID;
